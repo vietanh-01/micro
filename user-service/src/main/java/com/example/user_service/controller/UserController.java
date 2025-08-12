@@ -1,6 +1,7 @@
 package com.example.user_service.controller;
 
 
+import com.example.user_service.dto.UserDto;
 import com.example.user_service.entity.User;
 import com.example.user_service.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -24,4 +25,12 @@ public class UserController {
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
+
+    @GetMapping("/{id}")
+    public UserDto getUserById(@PathVariable Long id) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        return new UserDto(user.getId(), user.getName(), user.getEmail());
+    }
+
 }
